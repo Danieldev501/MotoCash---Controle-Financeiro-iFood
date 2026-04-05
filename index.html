@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MotoCash - Controle Financeiro iFood</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- TELA DE LOGIN -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>MotoCash</h1>
+                <p>Controle Financeiro para Motoboys</p>
+            </div>
+            
+            <div id="messageBox" class="message"></div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="Minimo 6 caracteres" required minlength="6">
+                </div>
+                
+                <button type="submit" class="btn-login" id="btnLogin">
+                    <span id="btnLoginText">Entrar</span>
+                </button>
+            </form>
+            
+            <div class="login-toggle">
+                <span id="toggleText">Nao tem conta?</span>
+                <a id="toggleLink" onclick="toggleMode()">Cadastre-se</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DASHBOARD -->
+    <div id="dashboardContainer" class="dashboard-container">
+        <div class="header">
+            <h1>MotoCash</h1>
+            <div class="user-info">
+                <span class="user-email" id="userEmailDisplay"></span>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </div>
+        
+        <div class="container">
+            
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card lucro">
+                    <h3>Lucro Mes</h3>
+                    <div class="valor" id="lucroMes">R$ 0,00</div>
+                    <div class="sub">liquido</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Ganho Bruto</h3>
+                    <div class="valor" id="ganhoBruto">R$ 0,00</div>
+                    <div class="sub" id="totalCorridas">0 corridas</div>
+                </div>
+                <div class="kpi-card gasto">
+                    <h3>Gastos</h3>
+                    <div class="valor" id="totalGastos">R$ 0,00</div>
+                    <div class="sub" id="pctGastos">0%</div>
+                </div>
+                <div class="kpi-card hora">
+                    <h3>R$/Hora</h3>
+                    <div class="valor" id="mediaHora">R$ 0,00</div>
+                    <div class="sub" id="totalHoras">0h</div>
+                </div>
+            </div>
+
+            <!-- Meta -->
+            <div class="meta-section">
+                <div class="meta-header">
+                    <h4>Meta do Mes</h4>
+                    <button class="btn-small" onclick="ajustarMeta()">Ajustar</button>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="barraMeta" style="width: 0%">0%</div>
+                </div>
+                <div class="meta-info">
+                    <span id="metaValor">Meta: R$ 3.000</span>
+                    <span id="porDia">Falta: R$ 0/dia</span>
+                </div>
+            </div>
+
+            <!-- Formulario -->
+            <div class="form-section">
+                <h3>+ Novo Dia</h3>
+                
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>Data</label>
+                        <input type="date" id="dataInput">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Ganho iFood (R$)</label>
+                        <input type="number" id="ganhoInput" placeholder="150.00" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gasolina (R$)</label>
+                        <input type="number" id="gasolinaInput" placeholder="40.00" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>KM rodados</label>
+                        <input type="number" id="kmInput" placeholder="85" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Refeicao (R$)</label>
+                        <input type="number" id="refeicaoInput" placeholder="25.00" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Manutencao (R$)</label>
+                        <input type="number" id="manutencaoInput" placeholder="0.00" step="0.01">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horas</label>
+                        <input type="number" id="horasInput" placeholder="8" step="0.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Corridas</label>
+                        <input type="number" id="corridasInput" placeholder="15">
+                    </div>
+                </div>
+                
+                <div class="preview-box" id="previewDia">
+                    <h4>Preview do Dia</h4>
+                    <div class="preview-grid">
+                        <div class="preview-item">
+                            <div class="label">Lucro</div>
+                            <div class="value" id="previewLucro">R$ 0</div>
+                        </div>
+                        <div class="preview-item">
+                            <div class="label">Por Hora</div>
+                            <div class="value" id="previewHora">R$ 0</div>
+                        </div>
+                        <div class="preview-item">
+                            <div class="label">Por Corrida</div>
+                            <div class="value" id="previewCorrida">R$ 0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="adicionarDia()">Salvar Registro</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="label">R$/KM</div>
+                    <div class="valor" id="rendimentoKm">R$ 0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">KM/Litro</div>
+                    <div class="valor" id="consumoKm">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">KM/Entrega</div>
+                    <div class="valor" id="kmPorCorrida">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Eficiencia</div>
+                    <div class="valor" id="eficiencia">0%</div>
+                </div>
+            </div>
+
+            <!-- Grafico -->
+            <div class="grafico-simples">
+                <h3>Ultimos 5 Dias - Lucro</h3>
+                <div id="graficoBarras"></div>
+            </div>
+
+            <!-- Historico -->
+            <div class="historico-section">
+                <div class="historico-header">
+                    <h3>Ultimos Registros</h3>
+                </div>
+                <div id="listaHistorico"></div>
+            </div>
+
+            <!-- Acoes -->
+            <div class="actions">
+                <button class="btn-secondary" onclick="gerarDadosFake()">Dados Teste</button>
+                <button class="btn-secondary" onclick="exportarCSV()">Exportar CSV</button>
+                <button class="btn-secondary" onclick="limparTudo()">Limpar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
